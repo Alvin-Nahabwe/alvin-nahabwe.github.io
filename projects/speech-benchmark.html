@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="text-scale" content="scale">
+  <title>Speech recognition for 18 African languages - Alvin Nahabwe</title>
+  <meta name="description" content="How much speech data is needed to build a good speech recognition model for an African language. Models, data and an evaluation with native speakers.">
+  <link rel="canonical" href="https://alvin-nahabwe.github.io/projects/speech-benchmark.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://alvin-nahabwe.github.io/projects/speech-benchmark.html">
+  <meta property="og:title" content="Speech recognition for 18 African languages">
+  <meta property="og:description" content="How much speech data is needed to build a good speech recognition model for an African language. Models, data and an evaluation with native speakers.">
+  <meta property="og:image" content="https://alvin-nahabwe.github.io/img/preview.jpg">
+  <meta property="og:image:alt" content="Alvin Nahabwe, AI Research Scientist, speaking into a microphone">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../img/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../img/icon-180.png">
+  <link rel="preload" href="../fonts/portfolio-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="home" href="../index.html">Alvin Nahabwe</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../index.html#experience">Experience</a></li>
+        <li><a href="../index.html#projects">Projects</a></li>
+        <li><a href="../index.html#publications">Publications</a></li>
+        <li><a href="../index.html#talks">Talks</a></li>
+        <li><a href="../index.html#service">Service</a></li>
+        <li><a href="../alvin-nahabwe-cv.pdf">CV</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <div class="opening project-page speech">
+    <div class="wrap">
+      <p class="back"><a href="../index.html#projects">Back to all projects</a></p>
+      <h1>Speech recognition for 18 African languages</h1>
+      <dl class="facts">
+        <dt>My role</dt>
+        <dd>NLP Research Scientist and Technical Lead</dd>
+        <dt>Funders</dt>
+        <dd>Gates Foundation and CLEAR Global</dd>
+      </dl>
+    </div>
+    <div class="signals">
+      <div class="track"><div class="lane of-speech" role="img" aria-label="Drawing of a sound wave"></div></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <section class="part">
+      <h2>Research question</h2>
+      <div class="text">
+        <p>The project measured how many hours of transcribed speech it takes to build a good speech recognition model for an African language. We trained models for 18 languages, on 1 to 500 hours of speech depending on the language.</p>
+        <ul class="languages">
+          <li>Afrikaans</li>
+          <li>Akan</li>
+          <li>Amharic</li>
+          <li>Bambara</li>
+          <li>Bemba</li>
+          <li>Ewe</li>
+          <li>Hausa</li>
+          <li>Igbo</li>
+          <li>Kinyarwanda</li>
+          <li>Lingala</li>
+          <li>Luganda</li>
+          <li>Oromo</li>
+          <li>Shona</li>
+          <li>Swahili</li>
+          <li>Wolof</li>
+          <li>Xhosa</li>
+          <li>Yoruba</li>
+          <li>Zulu</li>
+        </ul>
+      </div>
+    </section>
+    <section class="part">
+      <h2>What I did</h2>
+      <div class="text">
+        <ul class="points">
+          <li>Set up the GPU training environments, and trained four existing speech models: <span class="nb">XLS-R</span>, <span class="nb">W2v-BERT</span>, Whisper and MMS.</li>
+          <li>Trained a new speech model from scratch on African speech without transcripts.</li>
+          <li>Built language models from text, which help the speech models choose the right words.</li>
+          <li>Set up and ran the ASR Africa organisation on Hugging Face, which holds the project's models and datasets.</li>
+          <li>Built an app where anyone can record or upload speech in the 18 languages and read the transcript.</li>
+          <li>Ran the human evaluation. Native speakers of 13 languages used a platform I built to rate how accurate each transcript was and how much of the meaning it kept.</li>
+        </ul>
+      </div>
+    </section>
+    <section class="part">
+      <h2>Results</h2>
+      <div class="text">
+        <p>The first paper covers 13 of the languages and up to 400 hours of speech.</p>
+        <ul class="points">
+          <li>MMS does well with very little training data.</li>
+          <li><span class="nb">XLS-R</span> improves more than the other models on Swahili as the training data grows.</li>
+          <li>For <span class="nb">XLS-R</span> and <span class="nb">W2v-BERT</span>, a language model helped most with 10 to 50 hours of training data.</li>
+        </ul>
+        <figure class="chart">
+          <p class="title">Word error rate on Swahili (%), lower is better</p>
+          <!-- chart start -->
+          <svg class="wide" viewBox="0 0 640 410" width="640" height="410" role="img" aria-label="Line chart: word error rate on Swahili against hours of training speech, for four models. The table after the chart gives every value." data-x0="34" data-x1="478" data-y0="12" data-y1="352" data-ymax="60">
+            <line class="grid" x1="34" x2="478" y1="352.0" y2="352.0"/>
+            <text class="axis" x="24" y="357.0" text-anchor="end">0</text>
+            <line class="grid" x1="34" x2="478" y1="238.7" y2="238.7"/>
+            <text class="axis" x="24" y="243.7" text-anchor="end">20</text>
+            <line class="grid" x1="34" x2="478" y1="125.3" y2="125.3"/>
+            <text class="axis" x="24" y="130.3" text-anchor="end">40</text>
+            <line class="grid" x1="34" x2="478" y1="12.0" y2="12.0"/>
+            <text class="axis" x="24" y="17.0" text-anchor="end">60</text>
+            <text class="axis" x="34.0" y="376" text-anchor="middle">1</text>
+            <text class="axis" x="97.4" y="376" text-anchor="middle">5</text>
+            <text class="axis" x="160.9" y="376" text-anchor="middle">10</text>
+            <text class="axis" x="224.3" y="376" text-anchor="middle">20</text>
+            <text class="axis" x="287.7" y="376" text-anchor="middle">50</text>
+            <text class="axis" x="351.1" y="376" text-anchor="middle">100</text>
+            <text class="axis" x="414.6" y="376" text-anchor="middle">200</text>
+            <text class="axis" x="478.0" y="376" text-anchor="middle">400</text>
+            <text class="axis" x="256.0" y="400" text-anchor="middle">Hours of training speech (axis not to scale)</text>
+            <line class="leader" x1="486" x2="498" y1="247.2" y2="251.2"/>
+            <text x="503" y="256.2">W2v-BERT 18.50%</text>
+            <g class="s-w2vbert" data-series="W2v-BERT">
+              <polyline points="34.00,168.63 97.43,184.44 160.86,188.18 224.29,199.45 287.71,213.45 351.14,214.81 414.57,245.13 478.00,247.17"/>
+              <path class="mark" transform="translate(34.00 168.63)" d="M0-6L6 0L0 6L-6 0z"><title>W2v-BERT, 1 hour: 32.36%</title></path>
+              <path class="mark" transform="translate(97.43 184.44)" d="M0-6L6 0L0 6L-6 0z"><title>W2v-BERT, 5 hours: 29.57%</title></path>
+              <path class="mark" transform="translate(160.86 188.18)" d="M0-6L6 0L0 6L-6 0z"><title>W2v-BERT, 10 hours: 28.91%</title></path>
+              <path class="mark" transform="translate(224.29 199.45)" d="M0-6L6 0L0 6L-6 0z"><title>W2v-BERT, 20 hours: 26.92%</title></path>
+              <path class="mark" transform="translate(287.71 213.45)" d="M0-6L6 0L0 6L-6 0z"><title>W2v-BERT, 50 hours: 24.45%</title></path>
+              <path class="mark" transform="translate(351.14 214.81)" d="M0-6L6 0L0 6L-6 0z"><title>W2v-BERT, 100 hours: 24.21%</title></path>
+              <path class="mark" transform="translate(414.57 245.13)" d="M0-6L6 0L0 6L-6 0z"><title>W2v-BERT, 200 hours: 18.86%</title></path>
+              <path class="mark" transform="translate(478.00 247.17)" d="M0-6L6 0L0 6L-6 0z"><title>W2v-BERT, 400 hours: 18.50%</title></path>
+            </g>
+            <line class="leader" x1="486" x2="498" y1="256.3" y2="270.2"/>
+            <text x="503" y="275.2">Whisper 16.88%</text>
+            <g class="s-whisper" data-series="Whisper">
+              <polyline points="34.00,61.13 97.43,101.82 160.86,135.31 224.29,161.66 287.71,192.31 351.14,197.58 414.57,254.48 478.00,256.35"/>
+              <path class="mark" transform="translate(34.00 61.13)" d="M0-5.5L5.5 4.5h-11z"><title>Whisper, 1 hour: 51.33%</title></path>
+              <path class="mark" transform="translate(97.43 101.82)" d="M0-5.5L5.5 4.5h-11z"><title>Whisper, 5 hours: 44.15%</title></path>
+              <path class="mark" transform="translate(160.86 135.31)" d="M0-5.5L5.5 4.5h-11z"><title>Whisper, 10 hours: 38.24%</title></path>
+              <path class="mark" transform="translate(224.29 161.66)" d="M0-5.5L5.5 4.5h-11z"><title>Whisper, 20 hours: 33.59%</title></path>
+              <path class="mark" transform="translate(287.71 192.31)" d="M0-5.5L5.5 4.5h-11z"><title>Whisper, 50 hours: 28.18%</title></path>
+              <path class="mark" transform="translate(351.14 197.58)" d="M0-5.5L5.5 4.5h-11z"><title>Whisper, 100 hours: 27.25%</title></path>
+              <path class="mark" transform="translate(414.57 254.48)" d="M0-5.5L5.5 4.5h-11z"><title>Whisper, 200 hours: 17.21%</title></path>
+              <path class="mark" transform="translate(478.00 256.35)" d="M0-5.5L5.5 4.5h-11z"><title>Whisper, 400 hours: 16.88%</title></path>
+            </g>
+            <line class="leader" x1="486" x2="498" y1="287.6" y2="289.2"/>
+            <text x="503" y="294.2">XLS-R 11.36%</text>
+            <g class="s-xlsr" data-series="XLS-R">
+              <polyline points="34.00,22.03 97.43,164.38 160.86,175.26 224.29,197.24 287.71,202.63 351.14,218.21 414.57,260.71 478.00,287.63"/>
+              <path class="mark" transform="translate(34.00 22.03)" d="M-4.5-4.5h9v9h-9z"><title>XLS-R, 1 hour: 58.23%</title></path>
+              <path class="mark" transform="translate(97.43 164.38)" d="M-4.5-4.5h9v9h-9z"><title>XLS-R, 5 hours: 33.11%</title></path>
+              <path class="mark" transform="translate(160.86 175.26)" d="M-4.5-4.5h9v9h-9z"><title>XLS-R, 10 hours: 31.19%</title></path>
+              <path class="mark" transform="translate(224.29 197.24)" d="M-4.5-4.5h9v9h-9z"><title>XLS-R, 20 hours: 27.31%</title></path>
+              <path class="mark" transform="translate(287.71 202.63)" d="M-4.5-4.5h9v9h-9z"><title>XLS-R, 50 hours: 26.36%</title></path>
+              <path class="mark" transform="translate(351.14 218.21)" d="M-4.5-4.5h9v9h-9z"><title>XLS-R, 100 hours: 23.61%</title></path>
+              <path class="mark" transform="translate(414.57 260.71)" d="M-4.5-4.5h9v9h-9z"><title>XLS-R, 200 hours: 16.11%</title></path>
+              <path class="mark" transform="translate(478.00 287.63)" d="M-4.5-4.5h9v9h-9z"><title>XLS-R, 400 hours: 11.36%</title></path>
+            </g>
+            <line class="leader" x1="486" x2="498" y1="233.7" y2="232.2"/>
+            <text x="503" y="237.2">MMS 20.88%</text>
+            <g class="s-mms" data-series="MMS">
+              <polyline points="34.00,211.41 97.43,216.17 160.86,217.42 224.29,220.70 287.71,229.88 351.14,230.62 414.57,233.06 478.00,233.68"/>
+              <path class="mark" transform="translate(34.00 211.41)" d="M-5 0a5 5 0 1 0 10 0a5 5 0 1 0-10 0z"><title>MMS, 1 hour: 24.81%</title></path>
+              <path class="mark" transform="translate(97.43 216.17)" d="M-5 0a5 5 0 1 0 10 0a5 5 0 1 0-10 0z"><title>MMS, 5 hours: 23.97%</title></path>
+              <path class="mark" transform="translate(160.86 217.42)" d="M-5 0a5 5 0 1 0 10 0a5 5 0 1 0-10 0z"><title>MMS, 10 hours: 23.75%</title></path>
+              <path class="mark" transform="translate(224.29 220.70)" d="M-5 0a5 5 0 1 0 10 0a5 5 0 1 0-10 0z"><title>MMS, 20 hours: 23.17%</title></path>
+              <path class="mark" transform="translate(287.71 229.88)" d="M-5 0a5 5 0 1 0 10 0a5 5 0 1 0-10 0z"><title>MMS, 50 hours: 21.55%</title></path>
+              <path class="mark" transform="translate(351.14 230.62)" d="M-5 0a5 5 0 1 0 10 0a5 5 0 1 0-10 0z"><title>MMS, 100 hours: 21.42%</title></path>
+              <path class="mark" transform="translate(414.57 233.06)" d="M-5 0a5 5 0 1 0 10 0a5 5 0 1 0-10 0z"><title>MMS, 200 hours: 20.99%</title></path>
+              <path class="mark" transform="translate(478.00 233.68)" d="M-5 0a5 5 0 1 0 10 0a5 5 0 1 0-10 0z"><title>MMS, 400 hours: 20.88%</title></path>
+            </g>
+          </svg>
+          <svg class="narrow" viewBox="0 0 340 370" width="340" height="370" role="img" aria-label="Line chart: word error rate on Swahili against hours of training speech, for four models. The table after the chart gives every value." data-x0="32" data-x1="238" data-y0="12" data-y1="312" data-ymax="60">
+            <line class="grid" x1="32" x2="238" y1="312.0" y2="312.0"/>
+            <text class="axis" x="22" y="317.0" text-anchor="end">0</text>
+            <line class="grid" x1="32" x2="238" y1="212.0" y2="212.0"/>
+            <text class="axis" x="22" y="217.0" text-anchor="end">20</text>
+            <line class="grid" x1="32" x2="238" y1="112.0" y2="112.0"/>
+            <text class="axis" x="22" y="117.0" text-anchor="end">40</text>
+            <line class="grid" x1="32" x2="238" y1="12.0" y2="12.0"/>
+            <text class="axis" x="22" y="17.0" text-anchor="end">60</text>
+            <text class="axis" x="32.0" y="336" text-anchor="middle">1</text>
+            <text class="axis" x="61.4" y="336" text-anchor="middle">5</text>
+            <text class="axis" x="90.9" y="336" text-anchor="middle">10</text>
+            <text class="axis" x="120.3" y="336" text-anchor="middle">20</text>
+            <text class="axis" x="149.7" y="336" text-anchor="middle">50</text>
+            <text class="axis" x="179.1" y="336" text-anchor="middle">100</text>
+            <text class="axis" x="208.6" y="336" text-anchor="middle">200</text>
+            <text class="axis" x="238.0" y="336" text-anchor="middle">400</text>
+            <text class="axis" x="135.0" y="360" text-anchor="middle">Hours of speech (axis not to scale)</text>
+            <line class="leader" x1="246" x2="258" y1="219.5" y2="221.9"/>
+            <text x="263" y="226.9">W2v-BERT</text>
+            <g class="s-w2vbert" data-series="W2v-BERT">
+              <polyline points="32.00,150.20 61.43,164.15 90.86,167.45 120.29,177.40 149.71,189.75 179.14,190.95 208.57,217.70 238.00,219.50"/>
+              <path class="mark" transform="translate(32.00 150.20)" d="M0-6L6 0L0 6L-6 0z"><title>W2v-BERT, 1 hour: 32.36%</title></path>
+              <path class="mark" transform="translate(61.43 164.15)" d="M0-6L6 0L0 6L-6 0z"><title>W2v-BERT, 5 hours: 29.57%</title></path>
+              <path class="mark" transform="translate(90.86 167.45)" d="M0-6L6 0L0 6L-6 0z"><title>W2v-BERT, 10 hours: 28.91%</title></path>
+              <path class="mark" transform="translate(120.29 177.40)" d="M0-6L6 0L0 6L-6 0z"><title>W2v-BERT, 20 hours: 26.92%</title></path>
+              <path class="mark" transform="translate(149.71 189.75)" d="M0-6L6 0L0 6L-6 0z"><title>W2v-BERT, 50 hours: 24.45%</title></path>
+              <path class="mark" transform="translate(179.14 190.95)" d="M0-6L6 0L0 6L-6 0z"><title>W2v-BERT, 100 hours: 24.21%</title></path>
+              <path class="mark" transform="translate(208.57 217.70)" d="M0-6L6 0L0 6L-6 0z"><title>W2v-BERT, 200 hours: 18.86%</title></path>
+              <path class="mark" transform="translate(238.00 219.50)" d="M0-6L6 0L0 6L-6 0z"><title>W2v-BERT, 400 hours: 18.50%</title></path>
+            </g>
+            <line class="leader" x1="246" x2="258" y1="227.6" y2="240.9"/>
+            <text x="263" y="245.9">Whisper</text>
+            <g class="s-whisper" data-series="Whisper">
+              <polyline points="32.00,55.35 61.43,91.25 90.86,120.80 120.29,144.05 149.71,171.10 179.14,175.75 208.57,225.95 238.00,227.60"/>
+              <path class="mark" transform="translate(32.00 55.35)" d="M0-5.5L5.5 4.5h-11z"><title>Whisper, 1 hour: 51.33%</title></path>
+              <path class="mark" transform="translate(61.43 91.25)" d="M0-5.5L5.5 4.5h-11z"><title>Whisper, 5 hours: 44.15%</title></path>
+              <path class="mark" transform="translate(90.86 120.80)" d="M0-5.5L5.5 4.5h-11z"><title>Whisper, 10 hours: 38.24%</title></path>
+              <path class="mark" transform="translate(120.29 144.05)" d="M0-5.5L5.5 4.5h-11z"><title>Whisper, 20 hours: 33.59%</title></path>
+              <path class="mark" transform="translate(149.71 171.10)" d="M0-5.5L5.5 4.5h-11z"><title>Whisper, 50 hours: 28.18%</title></path>
+              <path class="mark" transform="translate(179.14 175.75)" d="M0-5.5L5.5 4.5h-11z"><title>Whisper, 100 hours: 27.25%</title></path>
+              <path class="mark" transform="translate(208.57 225.95)" d="M0-5.5L5.5 4.5h-11z"><title>Whisper, 200 hours: 17.21%</title></path>
+              <path class="mark" transform="translate(238.00 227.60)" d="M0-5.5L5.5 4.5h-11z"><title>Whisper, 400 hours: 16.88%</title></path>
+            </g>
+            <line class="leader" x1="246" x2="258" y1="255.2" y2="259.9"/>
+            <text x="263" y="264.9">XLS-R</text>
+            <g class="s-xlsr" data-series="XLS-R">
+              <polyline points="32.00,20.85 61.43,146.45 90.86,156.05 120.29,175.45 149.71,180.20 179.14,193.95 208.57,231.45 238.00,255.20"/>
+              <path class="mark" transform="translate(32.00 20.85)" d="M-4.5-4.5h9v9h-9z"><title>XLS-R, 1 hour: 58.23%</title></path>
+              <path class="mark" transform="translate(61.43 146.45)" d="M-4.5-4.5h9v9h-9z"><title>XLS-R, 5 hours: 33.11%</title></path>
+              <path class="mark" transform="translate(90.86 156.05)" d="M-4.5-4.5h9v9h-9z"><title>XLS-R, 10 hours: 31.19%</title></path>
+              <path class="mark" transform="translate(120.29 175.45)" d="M-4.5-4.5h9v9h-9z"><title>XLS-R, 20 hours: 27.31%</title></path>
+              <path class="mark" transform="translate(149.71 180.20)" d="M-4.5-4.5h9v9h-9z"><title>XLS-R, 50 hours: 26.36%</title></path>
+              <path class="mark" transform="translate(179.14 193.95)" d="M-4.5-4.5h9v9h-9z"><title>XLS-R, 100 hours: 23.61%</title></path>
+              <path class="mark" transform="translate(208.57 231.45)" d="M-4.5-4.5h9v9h-9z"><title>XLS-R, 200 hours: 16.11%</title></path>
+              <path class="mark" transform="translate(238.00 255.20)" d="M-4.5-4.5h9v9h-9z"><title>XLS-R, 400 hours: 11.36%</title></path>
+            </g>
+            <line class="leader" x1="246" x2="258" y1="207.6" y2="202.9"/>
+            <text x="263" y="207.9">MMS</text>
+            <g class="s-mms" data-series="MMS">
+              <polyline points="32.00,187.95 61.43,192.15 90.86,193.25 120.29,196.15 149.71,204.25 179.14,204.90 208.57,207.05 238.00,207.60"/>
+              <path class="mark" transform="translate(32.00 187.95)" d="M-5 0a5 5 0 1 0 10 0a5 5 0 1 0-10 0z"><title>MMS, 1 hour: 24.81%</title></path>
+              <path class="mark" transform="translate(61.43 192.15)" d="M-5 0a5 5 0 1 0 10 0a5 5 0 1 0-10 0z"><title>MMS, 5 hours: 23.97%</title></path>
+              <path class="mark" transform="translate(90.86 193.25)" d="M-5 0a5 5 0 1 0 10 0a5 5 0 1 0-10 0z"><title>MMS, 10 hours: 23.75%</title></path>
+              <path class="mark" transform="translate(120.29 196.15)" d="M-5 0a5 5 0 1 0 10 0a5 5 0 1 0-10 0z"><title>MMS, 20 hours: 23.17%</title></path>
+              <path class="mark" transform="translate(149.71 204.25)" d="M-5 0a5 5 0 1 0 10 0a5 5 0 1 0-10 0z"><title>MMS, 50 hours: 21.55%</title></path>
+              <path class="mark" transform="translate(179.14 204.90)" d="M-5 0a5 5 0 1 0 10 0a5 5 0 1 0-10 0z"><title>MMS, 100 hours: 21.42%</title></path>
+              <path class="mark" transform="translate(208.57 207.05)" d="M-5 0a5 5 0 1 0 10 0a5 5 0 1 0-10 0z"><title>MMS, 200 hours: 20.99%</title></path>
+              <path class="mark" transform="translate(238.00 207.60)" d="M-5 0a5 5 0 1 0 10 0a5 5 0 1 0-10 0z"><title>MMS, 400 hours: 20.88%</title></path>
+            </g>
+          </svg>
+          <!-- chart end -->
+        </figure>
+        <details>
+          <summary>Show the numbers</summary>
+          <p class="table-title" id="chart-data-title">Word error rate on Swahili in percent, without a language model</p>
+          <div class="table-scroll" tabindex="0" role="region" aria-labelledby="chart-data-title">
+          <!-- table start -->
+          <table id="chart-data" aria-labelledby="chart-data-title">
+            <thead>
+              <tr><th scope="col">Hours</th><th scope="col">XLS-R</th><th scope="col">W2v-BERT</th><th scope="col">Whisper</th><th scope="col">MMS</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">1</th><td>58.23</td><td>32.36</td><td>51.33</td><td>24.81</td></tr>
+              <tr><th scope="row">5</th><td>33.11</td><td>29.57</td><td>44.15</td><td>23.97</td></tr>
+              <tr><th scope="row">10</th><td>31.19</td><td>28.91</td><td>38.24</td><td>23.75</td></tr>
+              <tr><th scope="row">20</th><td>27.31</td><td>26.92</td><td>33.59</td><td>23.17</td></tr>
+              <tr><th scope="row">50</th><td>26.36</td><td>24.45</td><td>28.18</td><td>21.55</td></tr>
+              <tr><th scope="row">100</th><td>23.61</td><td>24.21</td><td>27.25</td><td>21.42</td></tr>
+              <tr><th scope="row">200</th><td>16.11</td><td>18.86</td><td>17.21</td><td>20.99</td></tr>
+              <tr><th scope="row">400</th><td>11.36</td><td>18.50</td><td>16.88</td><td>20.88</td></tr>
+            </tbody>
+          </table>
+          <!-- table end -->
+          </div>
+        </details>
+        <p>A journal paper on the whole project is under review.</p>
+      </div>
+    </section>
+    <section class="part">
+      <h2>Links</h2>
+      <ul class="text links">
+        <li><a href="https://proceedings.mlr.press/v302/nahabwe26a.html">Paper in PMLR 302</a></li>
+        <li><a href="https://huggingface.co/asr-africa">ASR Africa on Hugging Face</a></li>
+        <li><a href="https://huggingface.co/spaces/asr-africa/ASR_AFRICAN_LANGUAGES">App for trying the models</a></li>
+        <li><a href="https://huggingface.co/datasets/asr-africa/ASR_Evaluation_dataset">Ratings from the human evaluation</a></li>
+      </ul>
+    </section>
+  </div>
+  <nav class="next" aria-label="Projects">
+    <div class="wrap">
+      <a class="go" href="breast-ultrasound.html">Interpretable deep learning for breast ultrasound diagnosis <small>Next project</small></a>
+    </div>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <ul class="profiles">
+      <li><a href="mailto:alvin.n256@gmail.com">alvin.n256@<wbr>gmail.com</a></li>
+      <li><a href="https://scholar.google.com/citations?user=KRo3AhsAAAAJ">Google Scholar</a></li>
+      <li><a href="https://github.com/Alvin-Nahabwe">GitHub</a></li>
+      <li><a href="https://huggingface.co/Alvin-Nahabwe">Hugging Face</a></li>
+      <li><a href="https://www.linkedin.com/in/alvin-nahabwe/">LinkedIn</a></li>
+    </ul>
+    <p>Last updated 28 December 2026</p>
+  </div>
+</footer>
+</body>
+</html>

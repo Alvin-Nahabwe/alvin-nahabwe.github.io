@@ -1,0 +1,335 @@
+/* Alvin Nahabwe's portfolio. Colours and sizes are set once, below. */
+@font-face {
+  font-family: "Portfolio Grotesk";
+  src: url("../fonts/portfolio-grotesk.woff2") format("woff2");
+  font-weight: 200 900;
+  font-stretch: 75% 125%;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  /* The page is white, black and one navy for links. The rest of the colour is in the drawings and the photo. */
+  --white: #ffffff;
+  --ink: #000000;
+  --link: #00009f;
+  --red: #d4220a;
+  --blue: #1238c9;
+  --quiet: #6b6b6b;
+  --gutter: clamp(1rem, 4vw, 4rem);
+  --gap: clamp(2rem, 5vw, 5rem);
+  --band: clamp(3.5rem, 8vw, 7.5rem);
+  --big: clamp(1.4rem, 0.5rem + 7.2vw, 4.5rem);
+}
+
+*, ::before, ::after { box-sizing: border-box; }
+* { margin: 0; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scrollbar-color: var(--ink) var(--white); }
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  background: var(--white);
+  color: var(--ink);
+  font-family: "Portfolio Grotesk", "Liberation Sans", Arial, sans-serif;
+  font-size: 1.125rem;
+  font-size-adjust: from-font;
+  line-height: 1.55;
+  overflow-wrap: break-word;
+}
+main { flex: 1 0 auto; }
+ul, ol { padding: 0; list-style: none; }
+img, svg { display: block; max-width: 100%; height: auto; }
+a { color: var(--link); text-decoration-thickness: 0.09em; text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 0.18em; }
+::selection { background: var(--link); color: var(--white); }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.nb { white-space: nowrap; }
+.wrap { width: min(100% - 2 * var(--gutter), 88rem); margin-inline: auto; }
+.skip { position: absolute; inset: 0 auto auto 0; z-index: 9; padding: 0.75rem 1rem; background: var(--ink); color: var(--white); translate: 0 -110%; }
+.skip:focus { translate: 0 0; outline-offset: -6px; }
+
+/* Headings use the narrow end of the typeface's width range. */
+h1, h2, h3 { font-stretch: 78%; font-weight: 760; line-height: 1; letter-spacing: -0.02em; text-wrap: balance; }
+h2 { font-size: var(--big); }
+p, li, dd { text-wrap: pretty; }
+
+/* Header */
+.site-header { border-block-end: 1px solid var(--ink); font-weight: 600; }
+.site-header .wrap { display: flex; flex-wrap: wrap; gap: 0 2rem; align-items: center; justify-content: space-between; padding-block: clamp(0.6rem, 2vw, 1rem); }
+.site-header ul { display: flex; flex-wrap: wrap; gap: 0 clamp(0.65rem, 2vw, 1.75rem); font-size: clamp(0.95rem, 0.8rem + 0.6vw, 1.125rem); }
+.site-header a { display: inline-block; padding-block: 0.3rem; text-decoration: none; }
+.site-header a:hover { text-decoration: underline; }
+.home { font-size: 1.35rem; font-stretch: 78%; font-weight: 800; }
+
+/* The first screen */
+.hero { display: flex; flex-direction: column; min-height: min(100svh - 8.25rem, 64rem); }
+.stage { flex: 1; display: grid; align-content: end; }
+.hero h1 { padding-block-start: 0.75rem; font-size: clamp(1.5rem, 0.2rem + 14.5vw, 6rem); line-height: 0.96; letter-spacing: -0.03em; }
+.role { margin-block-start: 1rem; max-width: 34rem; font-weight: 600; line-height: 1.35; }
+.does { margin-block-start: 0.75rem; max-width: 30rem; font-size: clamp(1.15rem, 1rem + 0.7vw, 1.5rem); font-weight: 500; line-height: 1.3; }
+.portrait { width: min(100%, 27rem, 32svh); margin: 0.75rem calc(-0.5 * var(--gutter)) 0 auto; }
+
+/* The strips show the kinds of data he works on. Each picture repeats sideways. */
+.signals { --label: 6.9rem; }
+.track { display: grid; grid-template-columns: var(--label) minmax(0, 1fr); height: max(clamp(2.85rem, 5.4svh, 5.5rem), 5.9vw); }
+.track + .track { border-block-start: 2px solid var(--ink); }
+.track a { display: flex; align-items: center; padding-inline: var(--gutter) 0.5rem; font-size: 0.95rem; font-weight: 650; line-height: 1.15; text-decoration: none; }
+.track a:hover { text-decoration: underline; }
+.track a:focus-visible { outline-offset: -5px; }
+.lane { background: var(--strip) 0 0 / auto 100% repeat-x; }
+.of-speech { --strip: url("../img/signals/speech-raw.webp"); }
+.of-talk { --strip: url("../img/signals/talk-raw.webp"); }
+/* The dark mass is 40.7% of the way along, so it shows at every width. */
+.of-ultrasound { --strip: url("../img/signals/ultrasound-raw.webp"); background-position: 40.7% 0; }
+.of-smear { --strip: url("../img/signals/smear-raw.webp"); }
+.of-cassava { --strip: url("../img/signals/cassava-raw.webp"); }
+.of-satellite { --strip: url("../img/signals/satellite-raw.webp"); }
+
+.profiles { display: flex; flex-wrap: wrap; gap: 0.35rem 1.5rem; font-weight: 650; }
+.profiles a { display: inline-block; padding-block: 0.25rem; }
+
+/* Projects: four groups. Each has its projects beside its heading. */
+.group { display: grid; gap: 1.5rem var(--gap); padding-block: clamp(2rem, 4.5vw, 4rem); border-block-start: 2px solid var(--ink); }
+.group h3 { margin-block-end: 1.25rem; font-size: clamp(1.45rem, 1rem + 2.2vw, 3.1rem); }
+.project { padding-block: 1.6rem; }
+.project + .project { border-block-start: 1px solid var(--ink); }
+.project:first-child { padding-block-start: 0; }
+.project h4 { font-size: clamp(1.15rem, 0.95rem + 0.9vw, 1.9rem); font-stretch: 85%; font-weight: 700; line-height: 1.15; letter-spacing: -0.01em; text-wrap: balance; }
+.project p { max-width: 37rem; margin-block-start: 0.6rem; }
+.more, .from { font-weight: 650; }
+.from { font-size: 1rem; }
+.from a { display: inline-block; padding-block: 0.1rem; font-weight: 500; }
+.project:target, .entry:target { scroll-margin-block-start: 1rem; }
+
+/* Chart */
+.chart { max-width: 46rem; }
+.chart .title { margin-block-end: 0.75rem; font-weight: 700; }
+.chart svg { width: 100%; }
+.chart svg.narrow { max-width: 28rem; }
+.chart svg.wide { display: none; }
+.chart text { fill: currentColor; font-size: 14px; font-family: inherit; }
+.chart .grid { stroke: currentColor; stroke-opacity: 0.25; stroke-width: 1; }
+.chart .leader { stroke: currentColor; stroke-opacity: 0.6; stroke-width: 1; }
+.chart polyline { fill: none; stroke: var(--line); stroke-width: 2; stroke-linejoin: round; }
+.chart .mark { fill: var(--line); stroke: var(--panel); stroke-width: 1.5; }
+.chart { --panel: var(--white); }
+.chart .s-mms { --line: var(--blue); }
+.chart .s-xlsr { --line: var(--ink); }
+.chart .s-whisper, .chart .s-w2vbert { --line: var(--quiet); }
+.chart .s-mms polyline, .chart .s-xlsr polyline { stroke-width: 4; }
+.chart .s-xlsr polyline { stroke-dasharray: 9 4; }
+.chart .s-whisper polyline { stroke-dasharray: 2 4; }
+.chart .s-w2vbert polyline { stroke-dasharray: 12 4 2 4; }
+
+/* Sections and lists */
+.section { padding-block: var(--band); }
+.section + .section { border-block-start: 1px solid var(--ink); }
+.section h2 { margin-block-end: clamp(1.5rem, 4vw, 3.5rem); }
+.entry { display: grid; gap: 0.35rem 2rem; padding-block: 1.4rem; border-block-start: 1px solid currentColor; }
+.entry h3 { font-size: clamp(1.3rem, 1.1rem + 0.9vw, 1.9rem); font-stretch: 85%; font-weight: 700; line-height: 1.15; letter-spacing: -0.01em; }
+.entry .text { max-width: 42rem; }
+.entry .text p + p { margin-block-start: 0.35rem; }
+.entry .aside { font-weight: 650; }
+.org { font-weight: 600; }
+.ties { margin-block-start: 0.4rem; }
+.ties li + li { margin-block-start: 0.2rem; }
+.after { max-width: 35rem; margin-block-start: 1.5rem; }
+.subhead { margin-block: var(--gap) 1.5rem; font-size: clamp(1.6rem, 1.2rem + 1.8vw, 2.75rem); }
+
+/* Experience: one bar for each role on a single scale, counted in months from July 2021. The right edge is the present. */
+.timeline { --month: calc(100% / var(--span)); margin-block-end: clamp(2.5rem, 5vw, 4.5rem); font-size: min(1rem, 3.9vw); }
+.years { position: relative; height: 1.8rem; font-size: 1.125em; font-weight: 700; }
+.years span { position: absolute; inset-inline-start: calc(var(--at) * var(--month)); padding-inline-start: 0.35rem; border-inline-start: 2px solid var(--ink); line-height: 1.8rem; }
+/* A year is 12 of the 66 months, and the first January is 6 months in. */
+.spans { position: relative; display: grid; gap: 0.45rem; padding-block: 0.8rem; border-block: 2px solid var(--ink); background: linear-gradient(90deg, #b8b8b8 2px, transparent 0) calc(100% * 6 / (var(--span) - 12)) 0 / calc(12 * var(--month)) 100%; }
+.bar { position: relative; height: clamp(2rem, 3.4vw, 2.75rem); }
+.bar::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: calc(var(--from) * var(--month)); width: calc((var(--to) - var(--from)) * var(--month)); border: 1px solid var(--ink); background: var(--link); }
+.bar span { position: absolute; inset-block-start: 50%; inset-inline: 0 calc((var(--span) - var(--from)) * var(--month) + 0.4rem); width: fit-content; margin-inline-start: auto; translate: 0 -50%; padding-inline: 0.35rem; background: var(--white); font-weight: 650; line-height: 1.3; }
+.bar.early span { inset-inline: calc(var(--to) * var(--month) + 0.4rem) 0; margin-inline-start: 0; }
+.about .words { display: grid; gap: 1.75rem var(--gap); }
+.about p { max-width: 46rem; font-size: clamp(1.25rem, 1rem + 1vw, 1.65rem); font-weight: 500; line-height: 1.38; }
+
+/* Project pages */
+.opening .back { padding-block-start: 1.25rem; font-weight: 600; }
+.opening .back a { display: inline-block; padding-block: 0.25rem; }
+.project-page .wrap { padding-block-end: clamp(2rem, 5vw, 4rem); }
+.project-page h1 { margin-block: clamp(1.25rem, 4vw, 3rem) clamp(1.5rem, 3vw, 2.5rem); max-width: 66rem; font-size: clamp(1.5rem, 0.3rem + 8.4vw, 5.5rem); line-height: 0.98; letter-spacing: -0.03em; }
+.support { max-width: 46rem; margin-block-end: 1.75rem; font-size: clamp(1.25rem, 1rem + 1.1vw, 1.8rem); font-weight: 500; line-height: 1.35; }
+.project-page .track { grid-template-columns: minmax(0, 1fr); height: max(clamp(4.5rem, 13svh, 7rem), 5.9vw); }
+.facts { display: grid; gap: 0.1rem 2rem; }
+.facts dt { font-weight: 750; }
+.facts dd { max-width: 40rem; margin: 0 0 0.75rem; }
+.part { display: grid; gap: 1rem var(--gap); padding-block: clamp(2rem, 4.5vw, 4rem); border-block-end: 2px solid var(--ink); }
+.part h2 { font-size: clamp(1.75rem, 1.2rem + 2.2vw, 3.1rem); }
+.part .text { max-width: 40rem; min-width: 0; }
+.part p, .part li { max-width: 37rem; }
+.part .text > * + * { margin-block-start: 1rem; }
+.points > li { padding-inline-start: 1.6rem; position: relative; }
+.points > li::before { content: ""; position: absolute; inset: 0.55em auto auto 0; width: 0.8rem; height: 0.8rem; background: var(--red); }
+.points > li + li, .links > li + li { margin-block-start: 0.6rem; }
+.links { font-weight: 650; }
+.part .chart { max-width: none; margin-block-start: 2rem; }
+.screen { width: 100%; margin-block: 2rem; border: 1px solid var(--ink); }
+.languages { columns: 7.5rem; column-gap: 1.5rem; font-size: clamp(1.25rem, 1.1rem + 0.8vw, 1.7rem); font-stretch: 78%; font-weight: 760; line-height: 1.4; }
+.languages li { break-inside: avoid; }
+.steps { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1rem; font-size: clamp(1.25rem, 1rem + 1.5vw, 2rem); font-stretch: 78%; font-weight: 760; }
+.steps li { display: flex; align-items: center; gap: 1rem; }
+.steps li + li::before { content: ""; width: 2.2rem; height: 0.9rem; background: var(--red); clip-path: polygon(0 36%, 68% 36%, 68% 0, 100% 50%, 68% 100%, 68% 64%, 0 64%); }
+summary { width: fit-content; padding-block: 0.25rem; color: var(--link); font-weight: 650; cursor: pointer; }
+details > * + * { margin-block-start: 0.75rem; }
+.table-title { font-weight: 700; }
+.table-scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 1rem; font-variant-numeric: tabular-nums; }
+th, td { padding: 0.45rem 0.35rem; border-block-end: 1px solid #8a8a8a; text-align: end; }
+th:first-child { text-align: start; font-variant-numeric: normal; }
+thead th { border-block-end: 2px solid var(--ink); }
+.next { padding-block: var(--band); border-block-start: 1px solid var(--ink); }
+.next .wrap { display: grid; gap: 1.5rem; }
+.next a { display: inline-block; justify-self: start; font-weight: 650; }
+.next .go { font-size: 1.375rem; font-stretch: 85%; font-weight: 700; line-height: 1.3; }
+/* A float is not underlined with the title and keeps its own line height. */
+.next .go small { float: left; width: 100%; margin-block-start: 0.75rem; font-size: 1.125rem; font-stretch: 100%; font-weight: 500; line-height: 1.4; letter-spacing: 0; }
+.part:last-of-type { border-block-end: 0; }
+.lost { flex: 1; padding-block-end: var(--band); }
+.lost .wrap { padding-block-start: var(--band); }
+
+/* Footer */
+.site-footer { border-block-start: 1px solid var(--ink); }
+.site-footer .wrap { display: grid; gap: 2rem; padding-block: var(--band) 2.5rem; }
+.site-footer .profiles { font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem); gap: 0.5rem 2rem; }
+
+/* Very narrow, or zoomed far in: use the narrow letters so that long words fit. */
+@media (max-width: 24em) { table { font-stretch: 82%; } }
+@media (max-width: 16em) {
+  body { font-stretch: 78%; }
+  .timeline { display: none; }
+}
+@media (min-width: 40em) {
+  .signals { --label: calc(var(--gutter) + 8.5rem); }
+  .track { height: max(clamp(3.25rem, 9.2svh, 5.5rem), 5.9vw); }
+  .track a { font-size: 1.05rem; }
+  /* The photo rises beside the words, so the strips stay on the first screen. */
+  .portrait { width: min(100%, 27rem, 31svh); margin-block-start: -6rem; }
+  svg.wide, .chart svg.wide { display: block; }
+  svg.narrow, .chart svg.narrow { display: none; }
+  .facts { grid-template-columns: max-content minmax(0, 1fr); }
+}
+@media (min-width: 40em) and (max-width: 47.99em) {
+  .role { max-width: 22rem; }
+  .does { max-width: 21rem; }
+  .track { height: max(clamp(3.25rem, 7.8svh, 5.5rem), 5.9vw); }
+}
+@media (min-width: 46em) {
+  .entry { grid-template-columns: 12rem minmax(0, 1fr); }
+  .entry h3, .entry .text { grid-column: 2; }
+  .entry .aside { grid-column: 1; grid-row: 1 / span 2; }
+  .entry .year { font-size: clamp(1.3rem, 1.1rem + 0.9vw, 1.9rem); font-stretch: 85%; font-weight: 700; line-height: 1.15; }
+  .part { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+}
+@media (min-width: 60em) {
+  .stage { grid-template-columns: minmax(0, 1fr) minmax(0, 40%); gap: 2rem; align-items: end; }
+  .stage .words { align-self: center; padding-block: 1rem 3.5rem; }
+  .hero h1 { font-size: clamp(3.5rem, 0.4rem + 5.6vw, 6rem); }
+  .role { font-size: 1.25rem; }
+  .portrait { width: 100%; margin: 0; }
+  /* All five strips end inside the first screen. */
+  .hero { min-height: min(100svh - 4.75rem, 64rem); }
+  .hero .track { height: clamp(3.25rem, (100svh - 32rem) / 5, 5.8vw); }
+  .group { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .group .side { position: sticky; inset-block-start: 1.5rem; align-self: start; }
+  .group h3 { margin-block-end: 1.5rem; }
+  .about .words { grid-template-columns: minmax(0, 7fr) minmax(0, 3fr); }
+  .about .profiles { flex-direction: column; font-size: 1.25rem; }
+  .entry:has(h3) { grid-template-columns: 12rem minmax(0, 6fr) minmax(0, 5fr); }
+  .entry h3 + .aside + .text { grid-column: 3; }
+  .entry h3 { max-width: 34rem; }
+}
+
+/* The pages change into one another. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+
+@media (forced-colors: active) {
+  .steps li + li::before { forced-color-adjust: none; }
+  .chart .grid { stroke: GrayText; }
+  .chart .leader { stroke: CanvasText; }
+  .chart text { fill: CanvasText; }
+  .chart g[class^="s-"] { --line: CanvasText; }
+  .chart .mark { stroke: Canvas; }
+}
+
+@media print {
+  @page { margin: 10mm 16mm; }
+  :root { --big: 15pt; --band: 0rem; --gap: 1.5rem; --panel: #ffffff; }
+  * { background: none !important; color: #000000 !important; animation: none !important; }
+  /* A flex column prints with large blank gaps. */
+  body, main, .hero, .stage { display: block; min-height: 0; }
+  body { background: #ffffff !important; font-size: 9.1pt; line-height: 1.33; }
+  .wrap { width: 100%; }
+  .skip, nav, .signals, .portrait, .more:not(:has(a[href^="http"])), .from, .screen, .timeline, summary { display: none !important; }
+  .site-header .wrap, .site-footer .wrap, .project-page .wrap { padding-block: 0; }
+  .home { font-size: 17pt; }
+  .site-header { margin-block-end: 6pt; padding-block-end: 2pt; border-block-end: 0.5pt solid #999999; }
+  .role, .hero h1, .project-page h1 { margin-block: 2pt 4pt; padding: 0; }
+  .role { max-width: none; font-size: 10pt; }
+  .does { max-width: none; margin-block: 0 3pt; font-size: 10.5pt; font-weight: 400; }
+  .section + .section, .next { border: 0; }
+  .hero h1, .project-page h1 { font-size: 20pt; }
+  .about .words { display: block !important; }
+  .support, .about p { max-width: none; font-size: 10.5pt; font-weight: 400; margin-block-end: 6pt; }
+  .profiles { display: flex; flex-direction: row !important; gap: 2pt 12pt; font-size: 9.5pt !important; }
+  .section { padding: 0 !important; }
+  .section h2 { margin-block: 7pt 3pt; }
+  .group { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 0 1rem; padding-block: 3pt; border-block-start: 0.5pt solid #999999; }
+  .group .side { position: static; }
+  .group h3 { margin: 0; font-size: 10pt; font-stretch: 100%; letter-spacing: 0; line-height: 1.38; }
+  .project { padding-block: 0 3pt; border: 0 !important; break-inside: avoid; }
+  .project p { max-width: none; margin: 0; }
+  .project h4, .entry h3 { font-size: 10.5pt; font-stretch: 90%; letter-spacing: 0; line-height: 1.25; }
+  .part p, .part li, .entry .text { max-width: none; }
+  .subhead { margin-block: 7pt 3pt; font-size: 12pt; }
+  .entry, .entry:has(h3) { grid-template-columns: 7.5rem minmax(0, 1fr); gap: 0 1rem; padding-block: 2.5pt; border-block-start: 0.5pt solid #999999; break-inside: avoid; }
+  .entry h3, .entry .text, .entry h3 + .aside + .text { grid-column: 2; }
+  .entry .aside { grid-column: 1; grid-row: 1 / span 2; }
+  .entry .year { font-size: 10.5pt; font-stretch: 100%; line-height: 1.38; }
+  .after { margin-block-start: 4pt; }
+  .languages { columns: auto; font-size: 9.5pt; font-stretch: 100%; font-weight: 400; }
+  .languages li { display: inline; }
+  .languages li + li::before { content: ", "; }
+  .steps { font-size: 10.5pt; }
+  .ties { margin: 0; }
+  .experience .org, .experience .ties { display: inline; }
+  .ties::before { content: " "; }
+  .ties li { display: inline; }
+  .ties li + li::before { content: ", "; }
+  .ties a { text-decoration: none; }
+  table { max-width: none; font-size: 9pt; }
+  .facts { grid-template-columns: max-content minmax(0, 1fr); }
+  .facts dd { max-width: none; margin-block-end: 1pt; }
+  .part { grid-template-columns: 8.5rem minmax(0, 1fr); gap: 0 1rem; padding-block: 4pt; border-block-end: 0.5pt solid #999999; }
+  .part h2 { font-size: 11.5pt; font-stretch: 90%; letter-spacing: 0; line-height: 1.2; }
+  .part .text { max-width: none; }
+  .part .text > * + *, .points > li + li, .links > li + li { margin-block-start: 2pt; }
+  .points > li { padding: 0; }
+  .points > li::before { display: none; }
+  .part .chart { margin-block-start: 6pt; padding: 0; max-width: 21rem; break-inside: avoid; }
+  .chart svg.wide { display: block; }
+  .chart svg.narrow { display: none; }
+  .chart text { fill: #000000; }
+  .chart g[class^="s-"] { --line: #000000; }
+  .chart .s-whisper, .chart .s-w2vbert { --line: #666666 !important; }
+  th, td { padding-block: 1.5pt; }
+  h2, h3, .table-title { break-after: avoid; }
+  .part h2 { break-after: auto; }
+  .table-scroll { overflow: visible; }
+  .site-footer { margin-block-start: 8pt; }
+  .site-footer .wrap { gap: 2pt; }
+  /* The main page already prints these links at the top. */
+  body:has(.hero) .site-footer .profiles { display: none; }
+  main a[href^="http"]::after,
+  body:not(:has(.hero)) .site-footer a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 8pt; font-weight: 400; overflow-wrap: anywhere; }
+  main a[href^="mailto"]::after { content: " (alvin.n256@gmail.com)"; font-size: 8pt; font-weight: 400; }
+  main h3 a[href^="http"]::after { display: block; line-height: 1.5; }
+}
